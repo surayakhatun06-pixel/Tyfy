@@ -1,0 +1,6 @@
+{
+  "name": "Tyshi",
+  "description": "Personalized music streaming platform with ultra-fast multi-engine YouTube audio scraping, taste-driven recommendations, synced lyrics, equalizer, and floating mini-player.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
