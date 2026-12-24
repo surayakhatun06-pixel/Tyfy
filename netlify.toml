@@ -1,0 +1,21 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["youtubei.js"]
+
+# Route all /api/* calls to the serverless Express function (posters proxy, search, lyrics, recommendations, Spotify/YT/Last.fm)
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# SPA fallback so client-side views work on refresh
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
