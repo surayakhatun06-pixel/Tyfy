@@ -5,8 +5,7 @@
 
 [functions]
   node_bundler = "esbuild"
-  external_node_modules = ["youtubei.js"]
-
+  
 # Route all /api/* calls to the serverless Express function (posters proxy, search, lyrics, recommendations, Spotify/YT/Last.fm)
 [[redirects]]
   from = "/api/*"
