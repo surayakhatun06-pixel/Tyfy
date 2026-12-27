@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --acc: #10b981;
+  --bgc: #14241e;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: #060608;
+  color: #f4f4f5;
+  overflow: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom thin sleek scrollbars + buttery smooth scrolling */
+.tyshi-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+.tyshi-row {
+  content-visibility: auto;
+  contain-intrinsic-size: 56px;
+}
+.tyshi-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.tyshi-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tyshi-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+.tyshi-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tactile range sliders for Seek & Volume & EQ */
+input[type="range"].tyshi-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(
+    90deg,
+    var(--range-fill, #ffffff) var(--p, 0%),
+    rgba(255, 255, 255, 0.18) var(--p, 0%)
+  );
+  height: 2.5px;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+  transition: height 150ms ease;
+}
+
+input[type="range"].tyshi-range:hover {
+  --range-fill: var(--acc);
+  height: 3.5px;
+}
+
+input[type="range"].tyshi-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 150ms ease;
+}
+
+input[type="range"].tyshi-range:hover::-webkit-slider-thumb,
+input[type="range"].tyshi-range:active::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+input[type="range"].tyshi-range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes eq-bar {
+  0%, 100% { height: 22%; }
+  50% { height: 100%; }
+}
+
+.eq-bars span {
+  display: inline-block;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--acc);
+  animation: eq-bar 0.9s ease-in-out infinite;
+}
+.eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+.eq-bars span:nth-child(3) { animation-delay: 0.45s; }
+.eq-bars.paused span { animation-play-state: paused; height: 35%; }
+
+@keyframes lyric-focus-in {
+  0% {
+    opacity: 0.45;
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lyric-line-active {
+  animation: lyric-focus-in 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.lyrics-fade-mask {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+
+@keyframes vol-hud-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.vol-hud-enter {
+  animation: vol-hud-in 150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
